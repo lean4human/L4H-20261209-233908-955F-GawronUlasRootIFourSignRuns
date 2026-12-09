@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233908-955F-GawronUlasRootIFourSignRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $r\\in\\{0,1\\}$ and every positive integer $L$, there exist nonnegative integers $a$ and $b$ such that for every integer $0\\le j<L$,\n$$\nu_r(a+j)>0\n\\quad\\text{and}\\quad\nu_r(b+j)<0.\n$$",
+          "title": "Gawron–Ulas conjecture on consecutive signs of partition coefficients at a primitive fourth root of unity",
+          "value": "The conjecture asks whether each of the two integer coefficients can retain either strict sign through arbitrarily long intervals of partition sizes."
+        },
+        "zh": {
+          "statement": "对每个 $r\\in\\{0,1\\}$ 和每个正整数 $L$，都存在非负整数 $a$ 与 $b$，使得对每个满足 $0\\le j<L$ 的整数 $j$，均有\n$$\nu_r(a+j)>0,\\qquad u_r(b+j)<0.\n$$",
+          "title": "Gawron–Ulas 关于分拆多项式在四阶本原单位根处的系数连续正负值段的猜想",
+          "value": "该猜想研究两个整数系数能否各自在任意长的连续分拆大小区间内保持严格为正或严格为负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Filip Gawron",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2202.05221v1, Section 4, unnumbered conjecture immediately after Problem 4.6, printed pp. 11–12. The sentence begins “In fact, based on our calculations we expect”. The partition polynomial is defined in Section 1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Filip Gawron and Maciej Ulas proposed the two-coefficient conjecture on the basis of numerical calculations in the paragraph following Problem 4.6.",
+        "revision": "64bec7803d3464d49a7262dde55b4e447d3706cf",
+        "sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b"
+      },
+      "state": "preparing",
+      "target_digest": "766fca802d5cb2d0bc0a59c8715a34805928db75c8ffd1d63c0eba79548e51f8"
+    }
+  }
 }
