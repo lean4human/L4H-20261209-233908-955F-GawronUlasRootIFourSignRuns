@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $f_n(t)=\\sum_{\\lambda\\vdash n}t^{\\ell(\\lambda)}$, where $\\lambda$ runs over unordered partitions of $n$ into positive parts, with repetitions allowed, and $\\ell(\\lambda)$ is the number of parts. The empty partition contributes $1$ to $f_0(t)$.\n\nLet $\\zeta_4$ be a primitive fourth root of unity. Define $u_0(n),u_1(n)\\in\\mathbb{Z}$ by the unique expansion\n$$\nf_n(\\zeta_4)=u_0(n)+u_1(n)\\zeta_4.\n$$\nFor $s\\in\\{0,1,2,3\\}$, let $C_s(n)$ count the partitions with $\\ell(\\lambda)\\equiv s\\pmod{4}$.",
+      "id": "partition-count-by-residue",
+      "lean_fragment": "let residueCount (r n : ℕ) : ℕ :=\n    Nat.card {p : Nat.Partition n // p.parts.card % 4 = r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\zeta_4$ be a primitive fourth root of unity. Define $u_0(n),u_1(n)\\in\\mathbb{Z}$ by the unique expansion\n$$\nf_n(\\zeta_4)=u_0(n)+u_1(n)\\zeta_4.\n$$\nFor $s\\in\\{0,1,2,3\\}$, let $C_s(n)$ count the partitions with $\\ell(\\lambda)\\equiv s\\pmod{4}$. Since $\\zeta_4^2=-1$, the two coefficients satisfy $u_r(n)=C_r(n)-C_{r+2}(n)$ for $r\\in\\{0,1\\}$.",
+      "id": "integer-coordinates-at-a-fourth-root",
+      "lean_fragment": "let coefficient (r : Fin 2) (n : ℕ) : ℤ :=\n    (residueCount r.val n : ℤ) - (residueCount (r.val + 2) n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $r\\in\\{0,1\\}$ and every positive integer $L$, there exist nonnegative integers $a$ and $b$ such that for every integer $0\\le j<L$,",
+      "id": "each-coordinate-and-every-positive-length",
+      "lean_fragment": "∀ (r : Fin 2) (length : ℕ), 0 < length →\n    ∃ positiveStart negativeStart : ℕ, ∀ offset : ℕ, offset < length →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nu_r(a+j)>0\n\\quad\\text{and}\\quad\nu_r(b+j)<0.\n$$",
+      "id": "consecutive-strict-signs",
+      "lean_fragment": "0 < coefficient r (positiveStart + offset) ∧\n        coefficient r (negativeStart + offset) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64bec7803d3464d49a7262dde55b4e447d3706cf",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts partitions by the remainder of their number of parts upon division by four. It uses integer differences to state the two sign requirements for every positive length and each coefficient.",
+      "credit": "Filip Gawron and Maciej Ulas proposed this conjecture in their February 2022 preprint, in the paragraph immediately after Problem Four point Six, drawing on their numerical calculations.",
+      "motivation": "Evaluating the partition polynomial at a primitive fourth root produces two integer coefficients. The conjecture asks how long each coefficient sequence can stay strictly positive or strictly negative.",
+      "statement": "For each $r\\in\\{0,1\\}$ and every positive integer $L$, there exist nonnegative integers $a$ and $b$ such that for every integer $0\\le j<L$,\n$$\nu_r(a+j)>0\n\\quad\\text{and}\\quad\nu_r(b+j)<0.\n$$",
+      "title": "Gawron–Ulas conjecture on consecutive signs of partition coefficients at a primitive fourth root of unity"
+    },
+    "zh": {
+      "contribution": "形式化按分拆的部件数除以四所得的余数计数。每个系数用两类分拆的计数之差表示。对每个系数和每个正长度分别要求一个连续正值段和一个连续负值段。",
+      "credit": "Filip Gawron 和 Maciej Ulas 依据数值计算，于二零二二年二月在预印本第四节第六题之后的段落提出这一猜想。",
+      "motivation": "在四阶本原单位根处求值后，分拆多项式给出两个整数系数。猜想问这两个系数序列能否各自在任意长的连续区间中保持严格为正及严格为负。",
+      "statement": "对每个 $r\\in\\{0,1\\}$ 和每个正整数 $L$，都存在非负整数 $a$ 与 $b$，使得对每个满足 $0\\le j<L$ 的整数 $j$，均有\n$$\nu_r(a+j)>0,\\qquad u_r(b+j)<0.\n$$",
+      "title": "Gawron–Ulas 关于分拆多项式在四阶本原单位根处的系数连续正负值段的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233908-955F-GawronUlasRootIFourSignRuns",
+  "review_scope": {
+    "boundary_cases": "The empty partition is included at size zero. Length one uses offset zero only, and zero coefficients are excluded from both strict sign runs.",
+    "correspondence": {
+      "conclusion": "Each coefficient has a strictly positive run and a strictly negative run of every prescribed positive length, with starts chosen separately.",
+      "correspondence": "The finite index type selects the two coordinates. The signed difference of subgroup cardinalities gives each coordinate, and the offset below the length selects consecutive sizes in both runs.",
+      "definitions": "The paper’s unrestricted partition polynomial groups partitions by their number of parts. Modulo-four counts provide the canonical integer coordinates in the basis consisting of one and the primitive fourth root.",
+      "hypotheses": "Parts range over all positive integers. Partition sizes and starts are nonnegative integers, the coefficient index takes the values zero and one, and the run length is positive.",
+      "reviewer": "site-review-exk3APMPE0PaYRjt3Leb9vsREEveHjnhfep-BRbbf4U",
+      "scope": "The frozen statement covers the explicitly proposed fourth-root case with all positive parts and differential order zero, within the general sign question in Problem Four point Six.",
+      "source_statement": "The February 2022 preprint asks for arbitrarily long consecutive positive and negative runs for both fourth-root coefficients in the paragraph spanning printed pages eleven and twelve after Problem Four point Six."
+    },
+    "dependencies": "The statement uses finite partition counts and ordinary integer order from Mathlib. The correspondence with root evaluation uses the fourth-root identity and the rational independence of the two basis elements.",
+    "domains": "The size, length, starts and offsets use natural numbers, with a positivity condition on length. The two coefficient values at any size are integers.",
+    "nonvacuity": "Both indices are inhabited and the length-one case requires independently witnessed positive and negative values for each index.",
+    "preparer": "site-publication-64bec7803d3464d49a7262dde55b4e447d3706cf",
+    "reviewer": "site-review-exk3APMPE0PaYRjt3Leb9vsREEveHjnhfep-BRbbf4U",
+    "source_sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b",
+    "target_digest": "766fca802d5cb2d0bc0a59c8715a34805928db75c8ffd1d63c0eba79548e51f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Filip Gawron",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2202.05221v1, Section 4, unnumbered conjecture immediately after Problem 4.6, printed pp. 11–12. The sentence begins “In fact, based on our calculations we expect”. The partition polynomial is defined in Section 1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Filip Gawron and Maciej Ulas proposed the two-coefficient conjecture on the basis of numerical calculations in the paragraph following Problem 4.6.",
+    "revision": "64bec7803d3464d49a7262dde55b4e447d3706cf",
+    "sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b"
+  },
+  "source_digest": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b",
+  "sources": {
+    "README.md": {
+      "sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The fourth-root sign-run conjecture following Gawron–Ulas Problem 4.6, arXiv:2202.05221v1. -/\ndef wishpool_target_prop : Prop :=\n  let residueCount (r n : ℕ) : ℕ :=\n    Nat.card {p : Nat.Partition n // p.parts.card % 4 = r}\n  let coefficient (r : Fin 2) (n : ℕ) : ℤ :=\n    (residueCount r.val n : ℤ) - (residueCount (r.val + 2) n : ℤ)\n  ∀ (r : Fin 2) (length : ℕ), 0 < length →\n    ∃ positiveStart negativeStart : ℕ, ∀ offset : ℕ, offset < length →\n      0 < coefficient r (positiveStart + offset) ∧\n        coefficient r (negativeStart + offset) < 0\n",
+    "state": "preparing",
+    "target_digest": "766fca802d5cb2d0bc0a59c8715a34805928db75c8ffd1d63c0eba79548e51f8"
+  },
+  "target_id": "proposition"
+}
