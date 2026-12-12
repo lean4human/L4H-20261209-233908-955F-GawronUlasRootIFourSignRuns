@@ -24,6 +24,30 @@
           "value": "该猜想研究两个整数系数能否各自在任意长的连续分拆大小区间内保持严格为正或严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition is included at size zero. Length one uses offset zero only, and zero coefficients are excluded from both strict sign runs.",
+        "correspondence": {
+          "conclusion": "Each coefficient has a strictly positive run and a strictly negative run of every prescribed positive length, with starts chosen separately.",
+          "correspondence": "The finite index type selects the two coordinates. The signed difference of subgroup cardinalities gives each coordinate, and the offset below the length selects consecutive sizes in both runs.",
+          "definitions": "The paper’s unrestricted partition polynomial groups partitions by their number of parts. Modulo-four counts provide the canonical integer coordinates in the basis consisting of one and the primitive fourth root.",
+          "hypotheses": "Parts range over all positive integers. Partition sizes and starts are nonnegative integers, the coefficient index takes the values zero and one, and the run length is positive.",
+          "reviewer": "site-review-exk3APMPE0PaYRjt3Leb9vsREEveHjnhfep-BRbbf4U",
+          "scope": "The frozen statement covers the explicitly proposed fourth-root case with all positive parts and differential order zero, within the general sign question in Problem Four point Six.",
+          "source_statement": "The February 2022 preprint asks for arbitrarily long consecutive positive and negative runs for both fourth-root coefficients in the paragraph spanning printed pages eleven and twelve after Problem Four point Six."
+        },
+        "dependencies": "The statement uses finite partition counts and ordinary integer order from Mathlib. The correspondence with root evaluation uses the fourth-root identity and the rational independence of the two basis elements.",
+        "domains": "The size, length, starts and offsets use natural numbers, with a positivity condition on length. The two coefficient values at any size are integers.",
+        "evidence": {
+          "audit_sha256": "d6bca722759747e8cbaac243f37b94bf52a4c98b9514cca2afa946dfb5cfd662",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59b609df56e09706b01f380da8d6f93b601de1fc33d65e0e7e1e6bc2754828f9"
+        },
+        "nonvacuity": "Both indices are inhabited and the length-one case requires independently witnessed positive and negative values for each index.",
+        "preparer": "site-publication-64bec7803d3464d49a7262dde55b4e447d3706cf",
+        "reviewer": "site-review-exk3APMPE0PaYRjt3Leb9vsREEveHjnhfep-BRbbf4U",
+        "source_sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b",
+        "target_digest": "766fca802d5cb2d0bc0a59c8715a34805928db75c8ffd1d63c0eba79548e51f8"
+      },
       "source": {
         "authors": [
           "Filip Gawron",
@@ -35,7 +59,7 @@
         "revision": "64bec7803d3464d49a7262dde55b4e447d3706cf",
         "sha256": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "766fca802d5cb2d0bc0a59c8715a34805928db75c8ffd1d63c0eba79548e51f8"
     }
   }
