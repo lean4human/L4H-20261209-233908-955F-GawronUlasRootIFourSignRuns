@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero has exactly one partition, the empty partition, which contributes to residue zero and contributes one to the constant polynomial at size zero.",
+      "clause": "partition-count-by-residue",
+      "conclusion": "The subtype condition selects exactly the partitions with the prescribed number of parts modulo four, so its cardinality is the corresponding residue count in the manuscript.",
+      "definitions": "A natural-number partition has an unordered multiset of positive parts. Its multiset cardinality counts repeated parts with multiplicity and supplies the exponent in the partition polynomial.",
+      "dependencies": "Positive parts have size at most the partition size, and their number is at most that size. This makes each subtype finite, so natural cardinality gives its finite count.",
+      "hypotheses": "All positive integers are allowed as parts, as specified in the paragraph following Problem Four point Six.",
+      "nonvacuity": "At each positive size the one-part partition exists. The other residue subclasses may be empty, with cardinality zero as intended.",
+      "quantifiers": "For each nonnegative size and each residue, the count ranges over all partitions of that size.",
+      "scope_and_credit": "Gawron and Ulas give the unordered partition and polynomial definitions in Section One. The residue grouping encodes those definitions at a fourth root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero uses residues zero and two, and index one uses residues one and three. At size zero these two differences give one and zero, respectively.",
+      "clause": "integer-coordinates-at-a-fourth-root",
+      "conclusion": "Each integer coefficient is the residue count at its index minus the count two residues higher. Lean casts both counts before subtracting, preserving negative values.",
+      "definitions": "Every partition contributes the root raised to its number of parts. Its first four powers are one, the root, minus one and minus the root, in that order.",
+      "dependencies": "The coefficient expression uses the finite residue counts and the identity for the square of the root. Replacing the root by its conjugate preserves the coordinates relative to the corresponding basis.",
+      "hypotheses": "A primitive fourth root squares to minus one. The zero-th iterate of the paper’s differential operator is the identity on the partition polynomial.",
+      "nonvacuity": "Either primitive fourth root is nonreal, so one and that root are linearly independent over the rationals. Grouping the finite sum therefore yields a unique pair of integer coordinates.",
+      "quantifiers": "For each nonnegative partition size, both coordinate indices are covered by the two elements of the finite index type.",
+      "scope_and_credit": "The two indices in Gawron and Ulas’s specific fourth-root paragraph determine the intended basis. The upper endpoint in the preceding general display would allow a redundant third term at this root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one includes the single offset zero. Zero is available as a start, and a zero length creates no obligation.",
+      "clause": "each-coordinate-and-every-positive-length",
+      "conclusion": "The target asks for both starts before it quantifies over offsets, so each start is fixed for its entire run.",
+      "definitions": "The first start specifies the positive run and the second specifies the negative run. A natural offset strictly below the length traverses all positions in either run.",
+      "dependencies": "The finite index type supplies exactly zero and one, and natural-number addition enumerates consecutive nonnegative partition sizes from each start.",
+      "hypotheses": "The paragraph specializes to all positive parts, the fourth root and differential order zero. The implication in Lean restricts the requested length to positive integers.",
+      "nonvacuity": "Every positive length includes offset zero. Consequently, each chosen start already imposes a strict sign condition on a concrete coefficient.",
+      "quantifiers": "For every one of the two indices and every natural length greater than zero, there exist two natural starts. The starts may depend on the index and length.",
+      "scope_and_credit": "This is Gawron and Ulas’s explicit two-index conjecture in the paragraph after Problem Four point Six, within their wider investigation of signs at roots of unity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset at the start is included and the offset equal to the length is excluded. A coefficient equal to zero cannot satisfy either strict comparison.",
+      "clause": "consecutive-strict-signs",
+      "conclusion": "Every value along the first run is strictly positive and every value along the second run is strictly negative. The conjunction is required for each offset.",
+      "definitions": "Each value is the integer residue difference at the witness start plus the offset. Both comparisons are in the ordinary order on the integers.",
+      "dependencies": "Both inequalities use the signed integer coordinate at a size produced by natural-number addition. Their interpretation uses the residue-count identity of the manuscript.",
+      "hypotheses": "The natural offset is strictly less than the positive length, and both starts are nonnegative partition sizes.",
+      "nonvacuity": "At length one, both strict signs already require actual witnesses for each index. Increasing the length requires the intervening consecutive values as well.",
+      "quantifiers": "For any fixed index, length and pair of witnesses, both sign comparisons must hold for every admissible natural offset.",
+      "scope_and_credit": "The original paragraph attributes this two-sign expectation to numerical calculations by Filip Gawron and Maciej Ulas.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59b609df56e09706b01f380da8d6f93b601de1fc33d65e0e7e1e6bc2754828f9",
+  "repository": "lean4human/L4H-20261209-233908-955F-GawronUlasRootIFourSignRuns",
+  "reviewer_operation": "site-review-exk3APMPE0PaYRjt3Leb9vsREEveHjnhfep-BRbbf4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph on printed pages eleven and twelve explicitly specifies all positive parts, differential order zero, a primitive fourth root, and the indices zero and one. Its demand for arbitrarily long consecutive runs of each strict sign is captured by every positive length and separate starts, with every offset below that length checked. The definitions on pages one and two and the identity for the zero-th iterate justify counting unrestricted partitions and grouping by the number of parts modulo four. Reducing in the canonical two-element basis removes the redundant term admitted by the general display immediately above the conjecture and preserves both intended integer coefficients. The original authors present this as a conjecture informed by numerical calculations.",
+  "source_digest": "225f4ff77c8b5a2eaad3aff0f4fc94228b5403aff56c61f0e6815d338711892b",
+  "target_id": "proposition"
+}
